@@ -8,6 +8,12 @@ return {
       "nvim-tree/nvim-web-devicons",
     },
     config = function()
+        require("neo-tree").setup({
+            event_handlers = {
+                event = "before_file_delete",
+                handler = function() print("hello") end
+            }
+        })
         vim.keymap.set("n", "<leader>n", "<cmd>Neotree reveal<cr>")
     end
   },
